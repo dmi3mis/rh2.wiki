@@ -1,4 +1,4 @@
-* [[Курс RH2]]
+* [[Курс RH2|Home]]
   * [[Введение|Home#introduction]]
   * [[Ознакомление со средой в учебной аудитории|Home#test-lab]]
 * [[Глава 1. Установка Red Hat Enterprise Linux |]]
