@@ -316,6 +316,7 @@ kernel vmlinuz inst.ks=http://servername/folder/kickstart.cfg
 Что нам понадобится:
 
 | Интернет ресурсы: |  https://access.redhat.com/labs/kickstartconfig                         |
+|-------------------|-------------------------------------------------------------------------|
 |Виртуальные машины:| classroom.example.com deploy.example.com                                |
 |Файлы              | /root/anaconda.cfg                                                      |
 
