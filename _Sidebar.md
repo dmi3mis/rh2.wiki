@@ -2,7 +2,7 @@
   * [[Соглашения о формате|Соглашения о формате]]
   * [[Введение|Введение#]]
   * [[Ознакомление с лабораторной средой|#test-lab]]
-* [[Глава 1. Установка Red Hat Enterprise Linux |]]
+* [[Глава 1. Установка Red Hat Enterprise Linux |Install#Глава 1. Установка Red Hat Enterprise Linux]]
   * [[Подготовка к установке.|Install#Подготовка к установке.]]
   * [[Интерактивная установка.|Install#interactive_install]]
   * [[Автоматизация установки с помощью Kickstart.|Install#kickstart_install]]
