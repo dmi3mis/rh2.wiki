@@ -94,7 +94,7 @@ umount /mnt/iso
 dd if=/путь/image.iso of=/dev/имя bs=размер_блока
 ````
 Укажите полный путь к файлу ISO и замените имя значением из вывода dmesg. Параметр bs не является обязательным, но позволяет ускорить процесс записи. Подберите подходящий размер блока, например 512k.
-> ВАЖНО
+
 > Имя должно содержать именно имя устройства (такое как /dev/sda), а не раздела (например, /dev/sda1).
 
 К примеру, чтобы записать /home/testuser/Downloads/rhel-server-7.0x86_64-boot.iso на устройство sdb, выполните:
@@ -106,7 +106,9 @@ dd if=/home/testuser/Downloads/rhel-server-7.0x86_64-boot.iso of=/dev/sdb bs=512
 #### Создание USB-носителя в Windows
 
 Существует множество программ для создания загрузочных устройств в Windows. Red Hat рекомендует Fedora LiveUSB Creator: https://fedorahosted.org/liveusb-creator/.
-> ВАЖНО
+[![fedora Usb Creator](https://upload.wikimedia.org/wikipedia/commons/3/39/Fedora_Live_USB_creator.png)]
+(https://ru.wikipedia.org/wiki/Fedora_Live_USB_creator)
+
 > Прямое копирование файла в окне проводника Windows не создаст загрузочный носитель.
 ⁠
 ##### Создание USB-носителя в Windows
@@ -115,9 +117,6 @@ dd if=/home/testuser/Downloads/rhel-server-7.0x86_64-boot.iso of=/dev/sdb bs=512
 2. Загрузите установочный образ
 3. Подключите флэш-накопитель.
 4. Откройте Fedora LiveUSB Creator.
-[![fedora Usb Creator](https://upload.wikimedia.org/wikipedia/commons/3/39/Fedora_Live_USB_creator.png)]
-(https://ru.wikipedia.org/wiki/Fedora_Live_USB_creator)
-
 5. В главном окне нажмите Обзор и выберите ISO-файл Red Hat Enterprise Linux. Если в списке Устройство нет интересующего устройства, нажмите кнопку обновления и выберите устройство.
 6. Нажмите Создать Live USB. Не извлекайте носитель до тех пор, пока не появится сообщение о завершении операции. В зависимости от скорости записи и спецификации USB процесс может занять до 15 минут.
 7. После успешного создания носителя отключите USB, выбрав пункт Безопасно удалить устройство.
