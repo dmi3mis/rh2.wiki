@@ -106,8 +106,8 @@ dd if=/home/testuser/Downloads/rhel-server-7.0x86_64-boot.iso of=/dev/sdb bs=512
 #### Создание USB-носителя в Windows
 
 Существует множество программ для создания загрузочных устройств в Windows. Red Hat рекомендует Fedora LiveUSB Creator: https://fedorahosted.org/liveusb-creator/.
-[![fedora Usb Creator](https://upload.wikimedia.org/wikipedia/commons/3/39/Fedora_Live_USB_creator.png)]
-(https://ru.wikipedia.org/wiki/Fedora_Live_USB_creator)
+
+[![fedora Usb Creator](https://upload.wikimedia.org/wikipedia/commons/3/39/Fedora_Live_USB_creator.png)](https://ru.wikipedia.org/wiki/Fedora_Live_USB_creator)
 
 > Прямое копирование файла в окне проводника Windows не создаст загрузочный носитель.
 ⁠
