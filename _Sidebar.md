@@ -4,7 +4,7 @@
   * [[Ознакомление с лабораторной средой|#test-lab]]
 * [[Глава 1. Установка Red Hat Enterprise Linux |Install#Глава 1. Установка Red Hat Enterprise Linux]]
   * [[Подготовка к установке.|Install#Подготовка к установке.]]
-  * [[Интерактивная установка.|Install#interactive_install]]
+  * [[Интерактивная установка.|Install#Интерактивная установка.]]
   * [[Автоматизация установки с помощью Kickstart.|Install#kickstart_install]]
   * [[Настройка автоматизации Kickstart.|Install#Kickstart_config_install]]
   * [[Практическая работа.|practice_install]]
