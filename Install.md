@@ -315,9 +315,7 @@ kernel vmlinuz inst.ks=http://servername/folder/kickstart.cfg
 На этом занятии вы создадите файл конфигурации kickstart, проверите правильность синтаксиса и используя его вы установите операционную систему.
 Что нам понадобится:
 
-| Интернет ресурсы: |                           |
-| ------------------|---------------------------| 
-|Виртуальные машины:| classroom.example.com     |
-|                   | deploy.example.com        |
-|Файлы              | /root/anaconda.cfg        |
+| Интернет ресурсы: |  https://access.redhat.com/labs/kickstartconfig                         |
+|Виртуальные машины:| classroom.example.com deploy.example.com                                |
+|Файлы              | /root/anaconda.cfg                                                      |
 
