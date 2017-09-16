@@ -18,8 +18,8 @@ https://access.redhat.com/products/red-hat-enterprise-linux#getstarted)
 ##### boot.iso
 Минимальный загрузочный образ, с помощью которого можно запустить программу установки. При этом программы будут установлены из других источников.
 
-[![Загрузка установочных образов](https://image.prntscr.com/image/j747PcN8TUKbRQRJojdVkQ.png)]
-(https://access.redhat.com/downloads/content/69/ver=/rhel---7/7.4/x86_64/product-software)
+[![Загрузка установочных образов](https://image.prntscr.com/image/j747PcN8TUKbRQRJojdVkQ.png)](https://access.redhat.com/downloads/content/69/ver=/rhel---7/7.4/x86_64/product-software)
+
 
 
 Если у вас есть полная или пробная подписка, следуйте приведенным далее инструкциям.
