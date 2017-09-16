@@ -1,7 +1,7 @@
 # Глава 1. Установка Red Hat Enterprise Linux
 ## Подготовка к установке.
 При наличии подписки Red Hat установочные образы Red Hat Enterprise Linux 7 можно загрузить из центра программ портала пользователей Red Hat. Получить общую информацию по загрузке и процессу установки можно по адресу 
-[![alt text](image link)](web link)
+
 
 [![Установка](https://image.prntscr.com/image/LqtYMoCPRiGpcPyf3BgykQ.png)](
 https://access.redhat.com/products/red-hat-enterprise-linux#getstarted)
@@ -18,8 +18,8 @@ https://access.redhat.com/products/red-hat-enterprise-linux#getstarted)
 ##### boot.iso
 Минимальный загрузочный образ, с помощью которого можно запустить программу установки. При этом программы будут установлены из других источников.
 
-![https://access.redhat.com/downloads/content/69/ver=/rhel---7/7.4/x86_64/product-software](https://image.prntscr.com/image/j747PcN8TUKbRQRJojdVkQ.png)
-https://access.redhat.com/downloads/content/69/ver=/rhel---7/7.4/x86_64/product-software
+[![Загрузка установочных образов](https://image.prntscr.com/image/j747PcN8TUKbRQRJojdVkQ.png)]
+(https://access.redhat.com/downloads/content/69/ver=/rhel---7/7.4/x86_64/product-software)
 
 
 Если у вас есть полная или пробная подписка, следуйте приведенным далее инструкциям.
@@ -115,8 +115,8 @@ dd if=/home/testuser/Downloads/rhel-server-7.0x86_64-boot.iso of=/dev/sdb bs=512
 2. Загрузите установочный образ
 3. Подключите флэш-накопитель.
 4. Откройте Fedora LiveUSB Creator.
-![fedora Usb Creator](https://upload.wikimedia.org/wikipedia/commons/3/39/Fedora_Live_USB_creator.png)
-https://ru.wikipedia.org/wiki/Fedora_Live_USB_creator
+[![fedora Usb Creator](https://upload.wikimedia.org/wikipedia/commons/3/39/Fedora_Live_USB_creator.png)]
+(https://ru.wikipedia.org/wiki/Fedora_Live_USB_creator)
 
 5. В главном окне нажмите Обзор и выберите ISO-файл Red Hat Enterprise Linux. Если в списке Устройство нет интересующего устройства, нажмите кнопку обновления и выберите устройство.
 6. Нажмите Создать Live USB. Не извлекайте носитель до тех пор, пока не появится сообщение о завершении операции. В зависимости от скорости записи и спецификации USB процесс может занять до 15 минут.
@@ -126,7 +126,7 @@ https://ru.wikipedia.org/wiki/Fedora_Live_USB_creator
 ##Интерактивная установка.
 Всю процедуру установки в интерактивном графическом режиме можно описать вот так.
 
-![https://access.redhat.com/products/red-hat-enterprise-linux#getstarted](https://image.prntscr.com/image/5DEjv4ooRM_y7xYaC2_11w.png)
+[![Процедура установки](https://image.prntscr.com/image/5DEjv4ooRM_y7xYaC2_11w.png)](https://access.redhat.com/products/red-hat-enterprise-linux#getstarted)
 Процедура установки
 
 В этой главе обсуждается выполнение установки с помощью *Anaconda*. Теперь отдельные стадии установки можно настроить в произвольном порядке в отличие от привычной пошаговой настройки. В процессе конфигурации можно будет выбрать язык системы, настроить сетевое подключение, устройства хранения данных и наборы пакетов. Доступ к секциям осуществляется из окна обзора.
