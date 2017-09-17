@@ -348,16 +348,16 @@ kernel vmlinuz inst.ks=http://servername/folder/kickstart.cfg
     
   - Измените конфигурацию диска так, чтобы было простое разбиение на один корневой раздел в 6Гб и раздел подкачки в 500Мб.
      ``
-     #Clear Master Boot Record
+     \#Clear Master Boot Record
      zerombr
-     #Partition clearing information
+     \#Partition clearing information
      clearpart --all --initlabel
-     # Disk Partition information
+     \# Disk Partition information
      part / --fstrype="xfs" --ondisk=sda --size=6144
      part swap --fstype=swap --ondisk=sda --size=500
      ``
   - Закоментируйте директиву на автоматическую перезагрузку системы после установки
-     ``#reboot``
+     ``\#reboot``
   - Измените список пакетов так, чтобы пакеты vsftpd, mc, httpd устанавливались, но пакет biosdevname, kexec-tools и все пакеты *firmware* не ставились.
 
 `
