@@ -344,23 +344,23 @@ kernel vmlinuz inst.ks=http://servername/folder/kickstart.cfg
   
   - Установите пароль пользователя root
    
-    `` rootpw --plaintext redhat``
+````
+     rootpw --plaintext redhat
+````
     
-  - Измените конфигурацию диска так, чтобы было простое разбиение на один корневой раздел в 6Гб и раздел подкачки в 500Мб.
-     ``
-     \#Clear Master Boot Record
-     zerombr
-     \#Partition clearing information
-     clearpart --all --initlabel
-     \# Disk Partition information
-     part / --fstrype="xfs" --ondisk=sda --size=6144
-     part swap --fstype=swap --ondisk=sda --size=500
-     ``
+  - Измените конфигурацию диска так, чтобы было простое разбиение на один корневой раздел в 6Гб и раздел подкачки в 500Мб
+````
+zerombr
+clearpart --all --initlabel
+part / --fstrype="xfs" --ondisk=sda --size=6144
+part swap --fstype=swap --ondisk=sda --size=500
+````
   - Закоментируйте директиву на автоматическую перезагрузку системы после установки
-     ``\#reboot``
+````
+\#reboot
+````
   - Измените список пакетов так, чтобы пакеты vsftpd, mc, httpd устанавливались, но пакет biosdevname, kexec-tools и все пакеты *firmware* не ставились.
-
-`
+````    
 %packages
 @core                  
 bash-completion        
@@ -402,8 +402,8 @@ mc
 -iwl7265-firmware      
 -kexec-tools           
 -microcode_ctl                    
-\%end
-`
+/%end
+````
  - Удалите все из секций %pre. Содержимое секции %post замените следующим
 
 ``
