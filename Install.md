@@ -313,24 +313,29 @@ kernel vmlinuz inst.ks=http://servername/folder/kickstart.cfg
 
 ##  Практическая работа.
 На этом занятии вы создадите файл конфигурации kickstart, проверите правильность синтаксиса и используя его вы установите операционную систему.
-Что нам понадобится:
 
-| Интернет ресурсы: |  https://access.redhat.com/labs/kickstartconfig |
-| -----------------------|---------------------| 
-|Виртуальные машины: | classroom.example.com |
-|					| deploy.example.com    |
-|Файлы |   rhel-server-7.4-x86_64-boot.iso /root/anaconda.cfg |
-Вы создадите кикстарт файл конфигурации, основанный на adaconda-ks.cfg
-в системе desktop.classroom.com. В соответствии с этим файлом пакеты ПО должны устанавливаться с ftp сервера classroom.example.com. Для настройки сети должен использоваться предварительно настроенный	 DHCP сервер. 
+Что нам понадобится:
+| Интернет ресурсы: |  https://access.redhat.com/labs/kickstartconfig      |
+|-------------------|------------------------------------------------------| 
+| Виртуальные машины:|  classroom.example.com deploy.examle.com             |
+| Файлы             |   rhel-server-7.4-x86_64-boot.iso /root/anaconda.cfg |
+
+Кратно что мы будем делать.
+1. Создавать и публикация файла конфигурации инсталлятора kickstart
+2. Проверять работу Anaconda c kickstart файлом с помощью виртуальной машины.
+
 Предварительная настройка:
+Удостоверьтесь, что у вас есть все необходимое для выполнения практики. Запустите виртуальную машину classroom.example.com.
 
 ````    
 vagrant ssh classroom
 sudo -s
 ````
 
-либо используйте Putty. classroom.example.com 172.25.0.254
-Разберите с преподавателем, либо с использованием документации файл anaconda-ks.cfg
+либо используйте Putty.
+
+ classroom.example.com 172.25.0.254
+
 2. Скопируйте ранее созданный установщиком adaconda файл из домашней папки root, используя sudo
 
 ``sudo cp /root/adaconda-ks.cfg /var/ftp/pub/ks.cfg``
