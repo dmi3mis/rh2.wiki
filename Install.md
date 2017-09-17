@@ -402,19 +402,18 @@ mc
 -iwl7265-firmware      
 -kexec-tools           
 -microcode_ctl                    
-/%end
+%end
 ````
  - Удалите все из секций %pre. Содержимое секции %post замените следующим
 
-``
-\%post
+````    
+%post
  # Не будем использовать firstboot при первой загрузке
  echo "RUN_FIRSTBOOT=NO" > /etc/sysconfig/fistboot
  # Установим приглашение входа пользователя в систему.
  echo "Good to see you today. Operating System has installed `date`"  >> /etc/issue
-\%end 
-
-``
+%end 
+````
 
 1. Создайте виртуальную машину deploy.classroom.com c такими параметрами
 
