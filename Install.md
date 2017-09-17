@@ -360,7 +360,7 @@ kernel vmlinuz inst.ks=http://servername/folder/kickstart.cfg
      ``#reboot``
   - Измените список пакетов так, чтобы пакеты vsftpd, mc, httpd устанавливались, но пакет biosdevname, kexec-tools и все пакеты *firmware* не ставились.
 
-``
+`
 %packages
 @core                  
 bash-completion        
@@ -401,19 +401,21 @@ mc
 -iwl7260-firmware      
 -iwl7265-firmware      
 -kexec-tools           
--microcode_ctl                     
-%end 
-``
+-microcode_ctl                    
+\%end
+`
  - Удалите все из секций %pre. Содержимое секции %post замените следующим
 
-`` 
-%post
+``
+\%post
  # Не будем использовать firstboot при первой загрузке
  echo "RUN_FIRSTBOOT=NO" > /etc/sysconfig/fistboot
  # Установим приглашение входа пользователя в систему.
  echo "Good to see you today. Operating System has installed `date`"  >> /etc/issue
-%end 
+\%end 
+
 ``
+
 1. Создайте виртуальную машину deploy.classroom.com c такими параметрами
 
 | Параметр | Значение|
@@ -437,9 +439,13 @@ mc
 
 4. Запустите установку, если вы всё сделали правильно, установка операционная система должна установиться без вопросов автоматически. После завершения установки работа инсталлятора будет остановлена. Нажмите кнопку Reboot, чтобы завершить установку и перезагрузить машину. После перезагрузки вы должны увидеть приглашение входа.
 ``CentOS Linux 7 (Core)
+
 Kernel 3.10.0-693.el7.x86_64 on an x86_64
+
 Good to see you today. Operating System has installed Sun Sep 17 02:53:23 UTC 2017
+
 localhost login: 
+
 ``
 
 
