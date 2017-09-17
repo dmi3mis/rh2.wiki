@@ -311,12 +311,132 @@ kernel vmlinuz inst.ks=http://servername/folder/kickstart.cfg
 Если файл кикстарта будет содержать ответа на все обязательные вопросы, не будет содержать ошибок и окажется доступен для установщика, процесс установки сможет завершиться без необходимости ввода каких-либо данных.
 
 
-## Практическая работа.
+##Практическая работа.
 На этом занятии вы создадите файл конфигурации kickstart, проверите правильность синтаксиса и используя его вы установите операционную систему.
 Что нам понадобится:
+| Интернет ресурсы: |  https://access.redhat.com/labs/kickstartconfig |
+| -----------------------|---------------------| 
+|Виртуальные машины: | classroom.example.com |
+|					| deploy.example.com    |
+|Файлы |   rhel-server-7.4-x86_64-boot.iso /root/anaconda.cfg |
+Вы создадите кикстарт файл конфигурации, основанный на adaconda-ks.cfg
+в системе desktop.classroom.com. В соответствии с этим файлом пакеты ПО должны устанавливаться с ftp сервера classroom.example.com. Для настройки сети должен использоваться предварительно настроенный	 DHCP сервер. 
+Предварительная настройка:
 
-| Интернет ресурсы: |  https://access.redhat.com/labs/kickstartconfig                         |
-|-------------------|-------------------------------------------------------------------------|
-|Виртуальные машины:| classroom.example.com deploy.example.com                                |
-|Файлы              | /root/anaconda.cfg                                                      |
+``vagrant ssh root@classroom``
+
+либо используйте Putty. classroom.example.com 172.25.0.254
+Разберите с преподавателем, либо с использованием документации файл anaconda-ks.cfg
+2. Скопируйте ранее созданный установщиком adaconda файл из домашней папки root, используя sudo
+
+``sudo cp /root/adaconda-ks.cfg /var/ftp/pub/ks.cfg``
+Проверьте доступность ks файла, используя браузер. Открыв адрес ftp://172.25.0.254/pub/dvd
+
+3. Внесите следующие изменения в файл ks.cfg
+	
+  - Измените url  так, чтобы в качестве источника пакетов для инсталлятора был ftp://172.16.0.10/pub/dvd
+   
+   `` url --url="ftp://172.25.0.254/pub/dvd"``
+   
+ - Установите настройку сети на использование DHCP
+  
+    `` network --bootproto=dhcp``
+  
+  - Установите пароль пользователя root
+   
+    `` rootpw --plaintext redhat``
+    
+  - Измените конфигурацию диска так, чтобы было простое разбиение на один корневой раздел в 6Гб и раздел подкачки в 500Мб.
+     ``
+     #Clear Master Boot Record
+     zerombr
+     #Partition clearing information
+     clearpart --all --initlabel
+     # Disk Partition information
+     part / --fstrype="xfs" --ondisk=sda --size=6144
+     part swap --fstype=swap --ondisk=sda --size=500
+     ``
+  - Закоментируйте директиву на автоматическую перезагрузку системы после установки
+     ``#reboot``
+  - Измените список пакетов так, чтобы пакеты vsftpd, mc, httpd устанавливались, но пакет biosdevname, kexec-tools и все пакеты *firmware* не ставились.
+`` %packages              
+@core                  
+bash-completion        
+bzip2                  
+chrony                 
+deltarpm               
+hyperv-daemons         
+kexec-tools            
+man-pages              
+nfs-utils              
+rsync                  
+screen                 
+yum-utils
+httpd
+screen
+mc
+-biosdevname
+-aic94xx-firmware
+-alsa-firmware
+-alsa-tools-firmware   
+-dracut-config-rescue  
+-ivtv-firmware         
+-iwl100-firmware       
+-iwl1000-firmware      
+-iwl105-firmware       
+-iwl135-firmware       
+-iwl2000-firmware      
+-iwl2030-firmware      
+-iwl3160-firmware      
+-iwl3945-firmware      
+-iwl4965-firmware      
+-iwl5000-firmware      
+-iwl5150-firmware      
+-iwl6000-firmware      
+-iwl6000g2a-firmware   
+-iwl6000g2b-firmware   
+-iwl6050-firmware      
+-iwl7260-firmware      
+-iwl7265-firmware      
+-kexec-tools           
+-microcode_ctl                     
+%end ``
+ - Удалите все из секций %pre. Содержимое секции %post замените следующим
+
+`` %post
+ # Не будем использовать firstboot при первой загрузке
+ echo "RUN_FIRSTBOOT=NO" > /etc/sysconfig/fistboot
+ # Установим приглашение входа пользователя в систему.
+ echo "Good to see you today. Operating System has installed `date`"  >> /etc/issue
+%end 
+``
+1. Создайте виртуальную машину deploy.classroom.com c такими параметрами
+
+| Параметр | Значение|
+|---------|----------| 
+| Имя:    |   deploy |
+| Тип:    |  Linux |
+| Версия: |  RedHat (64-bit)  |
+|Объём памяти| 1400Мб|
+| Жесткий диск| по умолчанию |
+|Укажите тип жесткого диска| по умолчанию|
+|Укажите формат хранения |  по умолчанию|
+|Укажите имя и размер файла жесткого диска|  по умолчанию|
+
+2. После создания зайдите в настройки виртуальный машины и подключите её к сети  "VirtualBox Host-only Ethernet Adapter".
+``Машина -> Настроить... -> Сеть -> Тип подключения -> "VirtualBox Host-only Ethernet Adapter" ``
+ 
+2. Запустите виртуальную машину deploy.example.com. Во время загрузки нажмите F12 и выберете l - LAN boot.
+3. После запуска нажмите TAB и в приглашении boot: укажите
+
+`` --inst.ks=ftp://172.25.0.254/pub/ks.cfg ``
+
+4. Запустите установку, если вы всё сделали правильно, установка операционная система должна установиться без вопросов автоматически. После завершения установки работа инсталлятора будет остановлена. Нажмите кнопку Reboot, чтобы завершить установку и перезагрузить машину. После перезагрузки вы должны увидеть приглашение входа.
+``CentOS Linux 7 (Core)
+Kernel 3.10.0-693.el7.x86_64 on an x86_64
+Good to see you today. Operating System has installed Sun Sep 17 02:53:23 UTC 2017
+localhost login: 
+``
+
+
 
