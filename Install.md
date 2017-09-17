@@ -359,7 +359,9 @@ kernel vmlinuz inst.ks=http://servername/folder/kickstart.cfg
   - Закоментируйте директиву на автоматическую перезагрузку системы после установки
      ``#reboot``
   - Измените список пакетов так, чтобы пакеты vsftpd, mc, httpd устанавливались, но пакет biosdevname, kexec-tools и все пакеты *firmware* не ставились.
-`` %packages              
+
+``
+%packages
 @core                  
 bash-completion        
 bzip2                  
@@ -400,10 +402,12 @@ mc
 -iwl7265-firmware      
 -kexec-tools           
 -microcode_ctl                     
-%end ``
+%end 
+``
  - Удалите все из секций %pre. Содержимое секции %post замените следующим
 
-`` %post
+`` 
+%post
  # Не будем использовать firstboot при первой загрузке
  echo "RUN_FIRSTBOOT=NO" > /etc/sysconfig/fistboot
  # Установим приглашение входа пользователя в систему.
