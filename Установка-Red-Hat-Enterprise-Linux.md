@@ -13,7 +13,7 @@ https://access.redhat.com/products/red-hat-enterprise-linux#getstarted)
 * boot.iso
 Минимальный загрузочный образ, с помощью которого можно запустить программу установки. При этом программы будут установлены из других источников.
 
-[![Загрузка установочных образов](https://image.prntscr.com/image/j747PcN8TUKbRQRJojdVkQ.png)](https://access.redhat.com/downloads/content/69/ver=/rhel---7/7.4/x86_64/product-software)
+[![Загрузка установочных образов](pics/download.png)](https://access.redhat.com/downloads/content/69/ver=/rhel---7/7.4/x86_64/product-software)
 
 
 
@@ -102,7 +102,7 @@ dd if=/home/testuser/Downloads/rhel-server-7.0x86_64-boot.iso of=/dev/sdb bs=512
 
 Существует множество программ для создания загрузочных устройств в Windows. Red Hat рекомендует Fedora LiveUSB Creator: https://fedorahosted.org/liveusb-creator/.
 
-[![fedora Usb Creator](https://upload.wikimedia.org/wikipedia/commons/3/39/Fedora_Live_USB_creator.png)](https://ru.wikipedia.org/wiki/Fedora_Live_USB_creator)
+[![fedora Usb Creator](pics/fedora-liveusb.png)](https://ru.wikipedia.org/wiki/Fedora_Live_USB_creator)
 
 > Прямое копирование файла в окне проводника Windows не создаст загрузочный носитель.
 ⁠
@@ -120,7 +120,7 @@ dd if=/home/testuser/Downloads/rhel-server-7.0x86_64-boot.iso of=/dev/sdb bs=512
 ## Интерактивная установка.
 Всю процедуру установки в интерактивном графическом режиме можно описать вот так.
 
-[![Процедура установки](https://image.prntscr.com/image/5DEjv4ooRM_y7xYaC2_11w.png)](https://access.redhat.com/products/red-hat-enterprise-linux#getstarted)
+[![Процедура установки](pics/install-process.png)](https://access.redhat.com/products/red-hat-enterprise-linux#getstarted)
 
 ### Процедура установки
 
@@ -130,10 +130,10 @@ dd if=/home/testuser/Downloads/rhel-server-7.0x86_64-boot.iso of=/dev/sdb bs=512
 
 Установка Red Hat Enterprise Linux 7 проводится в графическом или текстовом режиме. По возможности рекомендуется использовать графический режим, так как в нем можно настроить все характеристики процесса установки. Оба режима включают меню обзора.
 
-![Окно обзора](https://access.redhat.com/documentation/ru-RU/Red_Hat_Enterprise_Linux/7/html/Installation_Guide/images/preinstallhub/preinstall_hub.png)
+![Окно обзора](pics/preinstall_hub.png)
 Установки в графическом режиме и Окно обзора
 
-![enter image description here](https://access.redhat.com/documentation/ru-RU/Red_Hat_Enterprise_Linux/7/html/Installation_Guide/images/preinstallhub/preinstall_hub_txt.png)
+![enter image description here](pics/preinstall_hub_txt.png)
 Текстовый режим установки
 
 Текстовый режим явно не документирован, но пользователи могут следовать инструкциям по установке в графическом режиме. Учтите, однако, что возможности текстовой установки ограничены — например, в текстовом режиме нельзя изменить стандартную схему разделов
@@ -174,8 +174,6 @@ Anaconda также предоставляет текстовый интерфе
 * система не смогла обнаружить монитор;
 * в строке загрузки указан параметр inst.text;
 * в файле кикстарта присутствует команда text.
-⁠
-![Окно обзора в текстовом режиме](https://access.redhat.com/documentation/ru-RU/Red_Hat_Enterprise_Linux/7/html/Installation_Guide/images/preinstallhub/preinstall_hub_txt.png)
 
 >Red Hat рекомендует выполнять установку в графическом режиме. Для установки Red Hat Enterprise Linux в системе без дисплея используется механизм VNC. Если вы выбрали текстовый режим, но Anaconda обнаружила поддержку VNC, будет предложено подтвердить свой выбор. Если компьютер оборудован дисплеем, но по каким-то причинам графический режим недоступен, попробуйте загрузить систему с параметром inst.xdriver=vesa.  В противном случае можно выбрать автоматизированный метод установки
 
@@ -317,9 +315,9 @@ kernel vmlinuz inst.ks=http://servername/folder/kickstart.cfg
 На этом занятии вы создадите файл конфигурации kickstart, проверите правильность синтаксиса и используя его вы установите операционную систему.
 
 Что нам понадобится:
+
 | Интернет ресурсы:  |  https://access.redhat.com/labs/kickstartconfig      |
 |--------------------|------------------------------------------------------|
-|
 | Виртуальные машины:|  classroom.example.com                               |
 | Файлы              |  rhel-server-7.4-x86_64-boot.iso /root/anaconda.cfg  |
 
