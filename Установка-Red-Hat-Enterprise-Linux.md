@@ -452,6 +452,7 @@ Kernel 3.10.0-693.el7.x86_64 on an x86_64
 Good to see you today. Operating System has installed Sun Sep 17 02:53:23 UTC 2017
 localhost login: 
 ````
-
+## Дополнительная практика.
+Создание kickstart afkf
 
 
