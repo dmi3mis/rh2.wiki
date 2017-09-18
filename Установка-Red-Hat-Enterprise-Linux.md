@@ -3,7 +3,7 @@
 При наличии подписки Red Hat установочные образы Red Hat Enterprise Linux 7 можно загрузить из центра программ портала пользователей Red Hat. Получить общую информацию по загрузке и процессу установки можно по адресу https://access.redhat.com/products/red-hat-enterprise-linux#getstarted .
 
 
-[![Установка](pics\getstarted.png](
+[![Установка](pics/getstarted.png](
 https://access.redhat.com/products/red-hat-enterprise-linux#getstarted)
 
 ### Загрузка образов Red Hat Enterprise Linux
